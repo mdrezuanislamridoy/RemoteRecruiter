@@ -1,12 +1,20 @@
+import { useScrollReveal } from '../../hooks/useScrollReveal';
+
 export default function FeeFree() {
+  const { ref, isVisible } = useScrollReveal();
+
   return (
-    <section className="py-24 px-6 md:px-12 w-full max-w-[1067px] mx-auto flex flex-col-reverse lg:flex-row items-center gap-16 lg:gap-24">
+    <section 
+      ref={ref}
+      className={`py-24 px-6 md:px-12 w-full max-w-[1067px] mx-auto flex flex-col-reverse lg:flex-row items-center gap-16 lg:gap-24 reveal reveal-delay-100 ${isVisible ? 'visible' : ''}`}
+    >
   
       <div className="flex-1 flex justify-center lg:justify-start">
         <div className="relative">
           <img
             src="/Group%20136%20copy.png"
             alt="Fee-Free Membership Tier Details"
+            loading="lazy"
             className="w-full max-w-[600px] h-auto object-contain"
           />
         </div>

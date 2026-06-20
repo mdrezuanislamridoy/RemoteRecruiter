@@ -1,7 +1,13 @@
+import { useScrollReveal } from '../../hooks/useScrollReveal';
+
 export default function Pricing() {
+  const { ref, isVisible } = useScrollReveal();
+
   return (
-    <section className="relative w-full pt-24 pb-0 overflow-hidden flex flex-col items-center">
-      {/* Background SVG Wave */}
+    <section 
+      ref={ref}
+      className={`relative w-full pt-24 pb-0 overflow-hidden flex flex-col items-center reveal ${isVisible ? 'visible' : ''}`}
+    >
       <div className="absolute top-[60%] left-0 w-full h-[1000px] z-0 bg-[#235B9B]">
         <svg viewBox="0 0 1440 160" className="absolute bottom-[99%] left-0 w-full h-[160px] text-[#235B9B]" preserveAspectRatio="none" fill="currentColor">
           <path d="M0,80 C 360,160 720,160 1080,80 C 1260,40 1440,80 1440,80 L 1440,160 L 0,160 Z"></path>
@@ -13,9 +19,8 @@ export default function Pricing() {
       </h2>
 
       <div className="flex flex-col md:flex-row gap-8 z-10 w-full max-w-[900px] px-6 mb-24">
-        
-        {/* Free Plan Card */}
-        <div className="flex-1 bg-white rounded-3xl p-8 md:p-10 shadow-lg flex flex-col justify-between">
+
+        <div className="flex-1 bg-white rounded-3xl p-8 md:p-10 shadow-lg flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
           <div>
             <div className="flex flex-col md:flex-row items-center gap-8 mb-8">
               <div className="w-[120px] h-[120px] bg-[#EAF2FA] rounded-2xl flex flex-col items-center justify-center shrink-0">
@@ -50,14 +55,13 @@ export default function Pricing() {
               </ul>
             </div>
           </div>
-          <button className="w-full py-3 rounded-full border-2 border-[#235B9B] text-[#235B9B] font-bold text-lg hover:bg-[#235B9B] hover:text-white transition-colors duration-300">
+          <button className="w-full py-3 rounded-full border-2 border-[#235B9B] text-[#235B9B] font-bold text-lg hover:bg-[#235B9B] hover:text-white hover:scale-[1.02] transition-all duration-300">
             Get Started
           </button>
         </div>
 
-        {/* Premium Plan Card */}
-        <div className="flex-1 bg-white rounded-3xl p-8 md:p-10 shadow-lg flex flex-col justify-between relative border-2 border-[#F0F5FA]">
-          {/* Premium Badge */}
+        <div className="flex-1 bg-white rounded-3xl p-8 md:p-10 shadow-lg flex flex-col justify-between relative border-2 border-[#F0F5FA] hover:shadow-2xl transition-shadow duration-300">
+      
           <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#D1EEFA] text-[#0B132A] font-bold text-sm px-4 py-2 rounded-full flex items-center gap-2 shadow-sm">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="#235B9B" stroke="#235B9B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
             Premium
@@ -97,7 +101,7 @@ export default function Pricing() {
               </ul>
             </div>
           </div>
-          <button className="w-full py-3 rounded-full bg-[#235B9B] text-white font-bold text-lg hover:bg-[#1C406E] transition-colors duration-300 shadow-md">
+          <button className="w-full py-3 rounded-full bg-[#235B9B] text-white font-bold text-lg hover:bg-[#1C406E] hover:scale-[1.02] transition-all duration-300 shadow-md">
             Get Started
           </button>
         </div>

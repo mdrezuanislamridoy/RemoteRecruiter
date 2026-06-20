@@ -7,6 +7,7 @@ import CommonQuestions from './components/sections/CommonQuestions'
 import SignUpAd from './components/sections/SignUpAd'
 import Pricing from './components/sections/Pricing'
 import Footer from './components/Footer'
+import ScrollToTop from './components/ScrollToTop'
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
       <CommonQuestions />
       <Pricing />
       <Footer />
+      <ScrollToTop />
     </div>
   )
 }

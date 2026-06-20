@@ -1,6 +1,13 @@
+import { useScrollReveal } from '../../hooks/useScrollReveal';
+
 export default function GlobalReach() {
+  const { ref, isVisible } = useScrollReveal();
+
   return (
-    <section className="py-24 px-6 md:px-12 w-full max-w-[1067px] mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+    <section 
+      ref={ref} 
+      className={`py-24 px-6 md:px-12 w-full max-w-[1067px] mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-24 reveal ${isVisible ? 'visible' : ''}`}
+    >
       <div className="flex-1 max-w-xl">
         <div className="inline-block bg-[#DFF1FA] text-[#1E3A8A] font-bold text-sm px-5 py-2 rounded-full mb-8">
           Global Reach
@@ -20,6 +27,7 @@ export default function GlobalReach() {
           <img
             src="/Group%20136.png"
             alt="Global Job Board Interface"
+            loading="lazy"
             className="w-full max-w-[600px] h-auto object-contain"
           />
         </div>

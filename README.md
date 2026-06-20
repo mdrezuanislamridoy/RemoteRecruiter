@@ -1,75 +1,55 @@
-# React + TypeScript + Vite
+# RemoteRecruiter
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+RemoteRecruiter is a modern, responsive landing page for a global job board platform. It connects candidates with opportunities around the world, featuring a dynamic UI with smooth scroll animations, interactive components, and premium styling.
 
-Currently, two official plugins are available:
+## Project Setup Instructions
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Follow these steps to set up the project locally:
 
-## React Compiler
+1. **Clone the repository:**
+   \`\`\`bash
+   git clone <repository-url>
+   cd RemoteRecruiter
+   \`\`\`
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+2. **Install dependencies:**
+   Make sure you have Node.js installed. Run the following command in the project root:
+   \`\`\`bash
+   npm install
+   \`\`\`
 
-Note: This will impact Vite dev & build performances.
+3. **Run the development server:**
+   Start the local development server using Vite:
+   \`\`\`bash
+   npm run dev
+   \`\`\`
+   Open the provided local URL (usually `http://localhost:5173`) in your browser to view the application.
 
-## Expanding the ESLint configuration
+4. **Build for production:**
+   To create a production-ready build:
+   \`\`\`bash
+   npm run build
+   \`\`\`
+   The optimized output will be in the `dist` directory.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Frameworks and Libraries Used
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **React (v19):** Modern JavaScript library for building user interfaces.
+- **TypeScript:** Adds static typing to JavaScript for better developer experience and code quality.
+- **Vite:** Next-generation frontend tooling for fast development and optimized builds.
+- **Tailwind CSS (v4):** Utility-first CSS framework for rapid and responsive UI styling.
+- **Native Intersection Observer API:** Used via a custom `useScrollReveal` hook for lightweight, dependency-free scroll animations.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Features
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Design Fidelity:** Accurately matches modern UI/UX principles with smooth hover states and scalable transitions.
+- **Scroll Animations:** Sections elegantly fade in and slide up as you scroll down the page.
+- **Interactive Elements:** An accordion-style "Common Questions" section and a floating "Scroll to Top" button that appears when scrolling past the hero section.
+- **Performance Optimized:** Uses native lazy loading (`loading="lazy"`) for all images, ensuring quick initial load times and high Lighthouse scores.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Known Issues or Limitations
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Mock Data:** The "Common Questions" (FAQ) section currently uses placeholder text. This should be replaced with actual production content.
+- **Placeholder Assets:** Some images (like `/Group 136.png`, `/Group 13.png`) are placeholder assets from the design file. They should be verified and potentially compressed further for optimal production performance.
+- **Form Submissions:** The "Get Started" and other call-to-action buttons are currently visual only and do not wire up to a backend API or authentication flow.
+- **Vite React Compiler:** The new React compiler is enabled via Babel in Vite, which is experimental but improves performance out-of-the-box.
